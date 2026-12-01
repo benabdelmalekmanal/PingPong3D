@@ -1,0 +1,11 @@
+/*
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/.gitignore
+!/.gitattributes
+!/README.md
+*.tmp
+*.log
+.env
+.env.local
