@@ -1,16 +1,13 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.UI;
 
 [DisallowMultipleComponent]
 public sealed class MusicSettings : MonoBehaviour
 {
     const string TrackKey = "PingPong.Music.Track";
-    const string VolumeKey = "PingPong.Music.Volume";
     const int Rows = 5;
     static readonly Color Navy = new Color32(9, 15, 36, 250);
     static readonly Color Blue = new Color32(31, 50, 85, 255);
@@ -23,57 +20,27 @@ public sealed class MusicSettings : MonoBehaviour
     Sprite rounded, triangle;
 
     AudioClip[] tracks;
-    AudioSource source;
+    AudioManager manager;
+    Slider volumeSlider;
+    AudioClip displayedClip;
+    bool displayedPause;
     int selection, page;
-    bool paused;
     Font font;
-    RectTransform panel, list, launcher, mainMenu, pauseMenu, gameMenu;
-    bool started, ownsPause;
-    float previousSpeed;
+    RectTransform panel, list, launcher;
+    public bool IsOpen => panel && panel.gameObject.activeSelf;
     Text selected, playing, volume, pageNumber;
     readonly Text[] rows = new Text[Rows];
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    static void Install()
+    public void Initialize(AudioManager audioManager, UnityEngine.Events.UnityAction open)
     {
-        SceneManager.sceneLoaded -= OnScene;
-        SceneManager.sceneLoaded += OnScene;
-    }
-
-    static void OnScene(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name != "PingPongScene" && scene.name != "SampleScene") return;
-        if (FindAnyObjectByType<MusicSettings>()) return;
-        var root = new GameObject("Music Settings", typeof(RectTransform));
-        SceneManager.MoveGameObjectToScene(root, scene);
-        root.AddComponent<MusicSettings>();
-    }
-
-    void Start()
-    {
-        var events = FindAnyObjectByType<EventSystem>();
-        if (!events) events = new GameObject("EventSystem").AddComponent<EventSystem>();
-        if (!events.GetComponent<BaseInputModule>())
-            events.gameObject.AddComponent<InputSystemUIInputModule>();
-
-        var canvas = gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 20;
-        var scaler = gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-        gameObject.AddComponent<GraphicRaycaster>();
-
-        source = gameObject.AddComponent<AudioSource>();
-        source.playOnAwake = false;
-        source.loop = true;
-        source.spatialBlend = 0;
-        source.ignoreListenerPause = true;
-        source.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, .5f));
+        manager = audioManager;
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        launcher = (RectTransform)ButtonAt(transform, "MUSIC", 0, 0, 150, 44, open, Cyan).transform.parent;
+        launcher.anchorMin = launcher.anchorMax = Vector2.one;
+        launcher.anchoredPosition = new Vector2(-106, -84);
         Build();
-        Refresh();
+        manager.SettingsChanged += SyncVolume;
+        SyncVolume();
     }
 
     void Refresh()
@@ -109,42 +76,37 @@ public sealed class MusicSettings : MonoBehaviour
     {
         if (tracks.Length == 0) return;
         Choose((selection + step + tracks.Length) % tracks.Length);
-        source.Stop();
-        source.clip = tracks[selection];
-        source.Play();
-        paused = false;
-        playing.text = Title(source.clip);
+        manager.PlayMusic(tracks[selection]);
     }
 
-    void Pause(bool value)
+    void Original()
     {
-        if (!source.clip || paused == value) return;
-        if (value) source.Pause();
-        else source.UnPause();
-        paused = value;
-        playing.text = (paused ? "PAUSED  /  " : "") + Title(source.clip);
+        list.gameObject.SetActive(false);
+        manager.PlayMusic(null);
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(selected.transform.parent.gameObject);
     }
 
-    void Stop()
+    public void Show(bool open)
     {
-        source.Stop();
-        source.clip = null;
-        paused = false;
-        playing.text = "OFF";
-    }
-
-    void Show(bool open)
-    {
-        if (open)
-        {
-            Refresh();
-        }
-        else PlayerPrefs.Save();
+        if (open) Refresh();
+        else if (IsOpen) PlayerPrefs.Save();
         list.gameObject.SetActive(false);
         panel.gameObject.SetActive(open);
         launcher.gameObject.SetActive(!open);
         if (EventSystem.current)
             EventSystem.current.SetSelectedGameObject(open ? selected.transform.parent.gameObject : null);
+    }
+
+    public bool Back()
+    {
+        if (!IsOpen) return false;
+        if (!list.gameObject.activeSelf) Show(false);
+        else
+        {
+            list.gameObject.SetActive(false);
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(selected.transform.parent.gameObject);
+        }
+        return true;
     }
 
     void ShowPage(int number)
@@ -168,76 +130,29 @@ public sealed class MusicSettings : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(rows[0].transform.parent.gameObject);
     }
 
-    RectTransform Menu(string name, string title, string action, UnityEngine.Events.UnityAction click)
-    {
-        var menu = Box(launcher, name, 150, 146, 270, 260, Navy);
-        Label(menu, title, 0, 88, 250, 56, 30, Cyan);
-        ButtonAt(menu, action, 0, 9, 236, 70, click);
-        ButtonAt(menu, "MUSIC", 0, -75, 236, 70, () => Show(true), Cyan);
-        return menu;
-    }
-
     void Update()
     {
-        if (!launcher) return;
-        var keyboard = Keyboard.current;
-        if (keyboard != null)
+        if (!IsOpen) return;
+        var clip = manager.MusicEnabled ? manager.CurrentMusic : null;
+        if (clip != displayedClip || displayedPause != manager.MusicPaused)
         {
-            if (keyboard.tabKey.wasPressedThisFrame && EventSystem.current)
-            {
-                var group = list.gameObject.activeSelf ? list : panel.gameObject.activeSelf ? panel : launcher;
-                var controls = group.GetComponentsInChildren<Selectable>();
-                var current = EventSystem.current.currentSelectedGameObject;
-                int i = Array.FindIndex(controls, item => item.gameObject == current);
-                int next = i < 0 ? 0 : (i + (keyboard.shiftKey.isPressed ? -1 : 1) + controls.Length) % controls.Length;
-                if (controls.Length > 0) EventSystem.current.SetSelectedGameObject(controls[next].gameObject);
-            }
-            if (keyboard.mKey.wasPressedThisFrame) Show(!panel.gameObject.activeSelf);
-            else if (keyboard.escapeKey.wasPressedThisFrame)
-            {
-                if (list.gameObject.activeSelf)
-                {
-                    list.gameObject.SetActive(false);
-                    if (EventSystem.current) EventSystem.current.SetSelectedGameObject(selected.transform.parent.gameObject);
-                }
-                else if (panel.gameObject.activeSelf) Show(false);
-                else if (ownsPause) ResumeGame();
-                else if (started) PauseGame();
-            }
+            displayedClip = clip;
+            displayedPause = manager.MusicPaused;
+            playing.text = clip ? (displayedPause ? "PAUSED  /  " : "") + Title(clip) : "OFF";
         }
-        if (!launcher.gameObject.activeSelf) return;
-        bool frozen = ownsPause && Time.timeScale == 0;
-        mainMenu.gameObject.SetActive(!started && !frozen);
-        gameMenu.gameObject.SetActive(started && !frozen);
-        pauseMenu.gameObject.SetActive(frozen);
-    }
 
-    void PauseGame()
-    {
-        if (Time.timeScale == 0) return;
-        previousSpeed = Time.timeScale;
-        ownsPause = true;
-        Time.timeScale = 0;
+        var keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.tabKey.wasPressedThisFrame || !EventSystem.current) return;
+        var group = list.gameObject.activeSelf ? list : panel;
+        var controls = group.GetComponentsInChildren<Selectable>();
+        var current = EventSystem.current.currentSelectedGameObject;
+        int i = Array.FindIndex(controls, item => item.gameObject == current);
+        int next = i < 0 ? 0 : (i + (keyboard.shiftKey.isPressed ? -1 : 1) + controls.Length) % controls.Length;
+        EventSystem.current.SetSelectedGameObject(controls[next].gameObject);
     }
-
-    void ResumeGame()
-    {
-        if (!ownsPause) return;
-        ownsPause = false;
-        if (Time.timeScale == 0) Time.timeScale = previousSpeed;
-    }
-
-    void OnDisable() => ResumeGame();
 
     void Build()
     {
-        launcher = Rect(transform, "Menus", 0, 0, 600, 600);
-        mainMenu = Menu("Main Menu", "PINGPONG 3D", "START", () => started = true);
-        pauseMenu = Menu("Pause Menu", "PAUSED", "RESUME", ResumeGame);
-        gameMenu = Rect(launcher, "Game", 178, 190, 200, 170);
-        ButtonAt(gameMenu, "MUSIC", 0, 42, 190, 72, () => Show(true), Cyan);
-        ButtonAt(gameMenu, "PAUSE", 0, -42, 190, 72, PauseGame);
-        Update();
         rounded = Shape(false);
         triangle = Shape(true);
         panel = Surface(transform, "MUSIC SETTINGS", 0, 0, 600, 660, Background, 24);
@@ -270,12 +185,12 @@ public sealed class MusicSettings : MonoBehaviour
         Arrow(next, -2, 22, Color.white);
         Stroke(next, 12, 0, 24, 90);
 
-        var pause = Secondary("PAUSE", -179, () => Pause(true));
+        var pause = Secondary("PAUSE", -179, manager.PauseMusic);
         Stroke(pause, -48, 0, 16, 90);
         Stroke(pause, -41, 0, 16, 90);
-        var resume = Secondary("RESUME", 0, () => Pause(false));
+        var resume = Secondary("RESUME", 0, manager.ResumeMusic);
         Arrow(resume, -53, 14, Aqua);
-        var stop = Secondary("STOP", 179, Stop);
+        var stop = Secondary("STOP", 179, manager.StopMusic);
         Surface(stop, "Square", -40, 0, 14, 14, Aqua, 3, false);
         Box(panel, "Divider", 0, -238, 522, 1, Edge);
         BuildSlider();
@@ -289,16 +204,15 @@ public sealed class MusicSettings : MonoBehaviour
             rows[i] = Label(option, "", 0, 0, 474, 54, 21, Mist);
             rows[i].alignment = TextAnchor.MiddleLeft;
         }
-        var back = Control(list, "<", -94, -156, 62, 44, () => ShowPage(page - 1), true);
+        var original = Control(list, "ORIGINAL", -120, -156, 248, 44, Original);
+        Label(original, "ORIGINAL MUSIC", 0, 0, 232, 38, 18, Aqua);
+        var back = Control(list, "<", 58, -156, 62, 44, () => ShowPage(page - 1), true);
         Arrow(back, 0, -15, Mist);
-        pageNumber = Label(list, "", 0, -156, 120, 44, 18, Mist);
-        var forward = Control(list, ">", 94, -156, 62, 44, () => ShowPage(page + 1), true);
+        pageNumber = Label(list, "", 135, -156, 88, 44, 18, Mist);
+        var forward = Control(list, ">", 212, -156, 62, 44, () => ShowPage(page + 1), true);
         Arrow(forward, 0, 15, Mist);
-        foreach (var rect in new[] { launcher, panel })
-        {
-            rect.anchorMin = rect.anchorMax = new Vector2(1, .5f);
-            rect.anchoredPosition = new Vector2(-332, 0);
-        }
+        panel.anchorMin = panel.anchorMax = new Vector2(1, .5f);
+        panel.anchoredPosition = new Vector2(-332, 0);
         panel.gameObject.SetActive(false);
         list.gameObject.SetActive(false);
     }
@@ -323,14 +237,14 @@ public sealed class MusicSettings : MonoBehaviour
         slider.targetGraphic = handle.GetComponent<Image>();
         slider.maxValue = 100;
         slider.wholeNumbers = true;
-        slider.value = source.volume * 100;
-        volume.text = $"VOLUME {slider.value:0}%";
-        slider.onValueChanged.AddListener(value =>
-        {
-            source.volume = value / 100;
-            volume.text = $"VOLUME {value:0}%";
-            PlayerPrefs.SetFloat(VolumeKey, source.volume);
-        });
+        volumeSlider = slider;
+        slider.onValueChanged.AddListener(value => manager.SetMusicVolume(value / 100));
+    }
+
+    void SyncVolume()
+    {
+        volumeSlider.SetValueWithoutNotify(manager.MusicVolume * 100);
+        volume.text = $"VOLUME {volumeSlider.value:0}%";
     }
 
     // One sliced disc for all rounded surfaces and one triangle for transport icons.
@@ -354,6 +268,7 @@ public sealed class MusicSettings : MonoBehaviour
 
     void OnDestroy()
     {
+        if (manager) manager.SettingsChanged -= SyncVolume;
         foreach (var sprite in new[] { rounded, triangle })
         {
             if (!sprite) continue;

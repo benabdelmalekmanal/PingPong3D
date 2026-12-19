@@ -28,7 +28,13 @@ public sealed class AudioManager : MonoBehaviour
     private AudioClip pendingCue;
     private float pendingGain, currentGain;
     private double effectUntil;
-    private AudioClip requestedMusic;
+    private AudioClip screenMusic, customMusic;
+    private bool manuallyPaused;
+    private bool IsResult => musicScreen == GameFlow.ScreenState.Results;
+    private AudioClip RequestedMusic => IsResult || !customMusic ? screenMusic : customMusic;
+    public AudioClip CurrentMusic => music.clip;
+    public bool MusicPaused => manuallyPaused && !IsResult;
+    public event System.Action SettingsChanged;
     private GameFlow.ScreenState musicScreen;
     private bool requestedLoop, musicStarted, musicPaused;
     private float musicEnvelope, musicDuck = 1f;
@@ -68,7 +74,8 @@ public sealed class AudioManager : MonoBehaviour
 
         masterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Master", masterVolume));
         effectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Effects", effectsVolume));
-        musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Music", musicVolume));
+        musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Music",
+            PlayerPrefs.GetFloat("PingPong.Music.Volume", musicVolume)));
         musicEnabled = PlayerPrefs.GetInt(Prefix + "MusicOn", musicEnabled ? 1 : 0) != 0;
         music.Stop();
         music.clip = null;
@@ -93,13 +100,7 @@ public sealed class AudioManager : MonoBehaviour
         if (match)
             match.Changed -= OnScoreChanged;
         ClearEffects();
-        if (music)
-        {
-            music.Stop();
-            music.clip = null;
-        }
-        musicStarted = musicPaused = false;
-        musicEnvelope = 0f;
+        if (music) ResetMusic();
     }
 
     private void Update()
@@ -181,7 +182,7 @@ public sealed class AudioManager : MonoBehaviour
 
         musicScreen = state;
         requestedLoop = state != GameFlow.ScreenState.Results;
-        requestedMusic = state switch
+        screenMusic = state switch
         {
             GameFlow.ScreenState.Menu => menuMusic,
             GameFlow.ScreenState.Setup => setupMusic,
@@ -189,6 +190,45 @@ public sealed class AudioManager : MonoBehaviour
             GameFlow.ScreenState.Results => defeat ? defeatMusic : victoryMusic,
             _ => null
         };
+    }
+
+    // A null selection restores the soundtrack chosen by GameFlow.
+    public void PlayMusic(AudioClip selection)
+    {
+        customMusic = selection;
+        manuallyPaused = false;
+        ResetMusic();
+        SetMusicEnabled(true);
+        UpdateMusic(0f);
+    }
+
+    public void PauseMusic()
+    {
+        if (!musicEnabled || !musicStarted || IsResult) return;
+        manuallyPaused = musicPaused = true;
+        music.Pause();
+    }
+
+    public void ResumeMusic()
+    {
+        if (!manuallyPaused) return;
+        manuallyPaused = false;
+        UpdateMusic(0f);
+    }
+
+    public void StopMusic()
+    {
+        manuallyPaused = false;
+        ResetMusic();
+        SetMusicEnabled(false);
+    }
+
+    private void ResetMusic()
+    {
+        music.Stop();
+        music.clip = null;
+        musicStarted = musicPaused = false;
+        musicEnvelope = 0f;
     }
 
     public void PlayCountdown(int number)
@@ -206,8 +246,10 @@ public sealed class AudioManager : MonoBehaviour
 
     private void UpdateMusic(float delta)
     {
+        AudioClip requestedMusic = RequestedMusic;
+        bool audible = musicEnabled && !MusicPaused;
         bool changing = music.clip != requestedMusic;
-        float target = !musicEnabled || changing || !requestedMusic ? 0f
+        float target = !audible || changing || !requestedMusic ? 0f
             : musicScreen switch
             {
                 GameFlow.ScreenState.Paused => 0.22f,
@@ -218,15 +260,14 @@ public sealed class AudioManager : MonoBehaviour
         musicEnvelope = Mathf.MoveTowards(musicEnvelope, target, delta / FadeSeconds);
 
         // One music source: finish fading the current track before switching.
-        if (changing && musicEnvelope <= 0f)
+        if (changing && musicEnvelope <= 0f && (musicEnabled || music.clip))
         {
-            music.Stop();
-            music.clip = requestedMusic;
+            ResetMusic();
+            if (musicEnabled) music.clip = requestedMusic;
             music.loop = requestedLoop;
-            musicStarted = musicPaused = false;
         }
 
-        if (musicEnabled && music.clip && music.clip == requestedMusic)
+        if (audible && music.clip && music.clip == requestedMusic)
         {
             if (!musicStarted)
             {
@@ -239,7 +280,7 @@ public sealed class AudioManager : MonoBehaviour
                 musicPaused = false;
             }
         }
-        else if (!musicEnabled && musicEnvelope <= 0f && musicStarted && !musicPaused)
+        else if (!audible && musicEnvelope <= 0f && musicStarted && !musicPaused)
         {
             music.Pause();
             musicPaused = true;
@@ -270,6 +311,7 @@ public sealed class AudioManager : MonoBehaviour
         musicEnabled = value;
         PlayerPrefs.SetInt(Prefix + "MusicOn", value ? 1 : 0);
         RefreshVolume();
+        SettingsChanged?.Invoke();
     }
 
     private void StoreVolume(ref float volume, float value, string key)
@@ -277,6 +319,7 @@ public sealed class AudioManager : MonoBehaviour
         volume = Mathf.Clamp01(value);
         PlayerPrefs.SetFloat(Prefix + key, volume);
         RefreshVolume();
+        SettingsChanged?.Invoke();
     }
 
     private void OnApplicationQuit() => PlayerPrefs.Save();
