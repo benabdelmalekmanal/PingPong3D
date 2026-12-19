@@ -10,7 +10,7 @@
 [Controls](#6-gameplay-and-controls) · [Physics](#8-physics-system) · [Architecture](#10-software-architecture) · [Installation](#13-installation-and-execution) · [Validation](#14-testing-and-validation) · [Licensing](#17-credits-and-licensing)
 
 > [!IMPORTANT]
-> **This repository is a source edition.** A fresh clone requires 415 separately authorized files, including Unity metadata, to reproduce the complete playable game. Follow the [assembly instructions](#13-installation-and-execution) before opening Unity. The Windows build and gameplay results below refer to the privately assembled project.
+> **This repository is a source edition.** A fresh clone requires 415 separately authorized files, including Unity metadata, to reproduce the complete playable game. Follow the [assembly instructions](#13-installation-and-execution) before opening Unity. Section 14 distinguishes the earlier private Windows build from temporary Unity tests and the team’s manual checks.
 
 ## 1. Project overview
 
@@ -37,7 +37,10 @@ A single return illustrates how the project works. The moving racket changes the
 | Match flow | Start with a countdown, pause, resume, restart or play a rematch. |
 | Scoring | Follow live scores, service indicators and match point under the standard 11-point singles scoring system. |
 | Presentation | Watch animated characters and rackets in the PLAYROOM lounge, with a winner announcement and final score for victory or defeat. |
-| Sound | Hear a modern instrumental soundtrack, countdown cues and contact effects. Adjust music, effects and master volume independently. |
+| Sound | Play any of five songs or restore the original soundtrack. One music source prevents overlapping tracks. Adjust master, music and effects levels independently. |
+| Celebration | See the winner’s name above an animated gold trophy and a burst of confetti. |
+
+**Repository version.** This README describes GitHub’s `main` branch at [916c11f](https://github.com/benabdelmalekmanal/PingPong3D/commit/916c11fbb57befaf1fb9c893cbf82a74d132b1a1). [Pull request #5](https://github.com/benabdelmalekmanal/PingPong3D/pull/5) merged the unified audio system from `hanaa-branch` (`996136b`) into `main`.
 
 ## 4. 3D environment
 
@@ -70,7 +73,8 @@ Select **Change mode** in the main menu. For solo play, select **Change difficul
 | Move Player 1 · Blue | <kbd>W</kbd> / <kbd>S</kbd> | Move along the blue end of the table. |
 | Move Player 2 · Red | <kbd>↑</kbd> / <kbd>↓</kbd> | Control the red racket in local two-player mode. |
 | Serve | <kbd>Space</kbd> | Start a human player's service. The computer serves automatically. |
-| Pause | <kbd>Esc</kbd> | Open the pause menu during play. |
+| Music Settings | <kbd>M</kbd> | Open or close the music panel from the main menu, during play or while paused. |
+| Back / Pause | <kbd>Esc</kbd> | Back out of the track list or settings first. During play, press Esc with settings closed to pause. |
 
 **Playing tip:** Move into the incoming ball's path early. Racket motion at contact affects the return, so a moving racket can produce a different shot from a stationary one.
 
@@ -124,7 +128,7 @@ The error value scales a random lateral offset that grows with incoming ball spe
 
 ## 10. Software architecture
 
-The [gameplay directory](Assets/PingPongGameplay/) contains 15 C# scripts. The diagram follows the flow of a match. Arrows indicate calls, data requests or event notifications, as labeled.
+The [gameplay directory](Assets/PingPongGameplay/) contains 17 C# scripts. The diagram follows the flow of a match. Arrows indicate calls, data requests or event notifications, as labeled. Dashed arrows show how the two settings panels share music controls and receive updates.
 
 ```mermaid
 flowchart TD
@@ -145,6 +149,12 @@ flowchart TD
     Flow -->|screen music and countdown| Audio[AudioManager]
     Flow -->|open settings| Settings[AudioSettingsHud]
     Settings -->|adjust levels| Audio
+    Settings -.->|initialize and toggle| Music[MusicSettings]
+    Music -.->|playback and music volume| Audio
+    Audio -.->|SettingsChanged| Music
+    Audio -.->|SettingsChanged| Settings
+    Flow -->|create and bind| Celebration[VictoryCelebration]
+    Score -->|Changed| Celebration
 ```
 
 | Script | Responsibility |
@@ -159,8 +169,10 @@ flowchart TD
 | `AIPaddle.cs` | Predicts incoming shots, selects serve targets and limits movement by difficulty. |
 | `GameFlow.cs` | Coordinates menus, names, countdown, play, pause and results. |
 | `MatchScoreHud.cs` | Displays names, scores, server, match point and the final winner. |
-| `AudioManager.cs` | Controls music and effects, applies volume levels and persists preferences. |
-| `AudioSettingsHud.cs` | Connects the settings panel to the audio manager. |
+| `AudioManager.cs` | Manages a single music source, fades between tracks, plays effects, saves preferences and raises `SettingsChanged`. |
+| `AudioSettingsHud.cs` | Initializes the music panel and keeps the audio sliders and music toggle synchronized with `AudioManager`. |
+| [MusicSettings.cs](Assets/PingPongGameplay/MusicSettings.cs) | Loads clips from `Resources/Music`, builds the track list and playback controls, and displays the current track. It delegates playback to `AudioManager`. |
+| [VictoryCelebration.cs](Assets/PingPongGameplay/VictoryCelebration.cs) | Draws the trophy and confetti in the results canvas using `MaskableGraphic` and a `ParticleSystem`. Uses unscaled time and guards against duplicate celebrations. |
 | `PingPongCharacter.cs` | Coordinates the player rig, hand position and racket grip. |
 | `SofaSpectator.cs` | Animates seated spectators in the lounge. |
 | `InspectorReferences.cs` | Checks required Inspector references during component initialization. |
@@ -175,7 +187,15 @@ flowchart TD
 | Scoreboard | Track player names, scores, server and match point while the rally continues. |
 | Audio settings | Toggle music and adjust master, music and effects levels. The manager stores preferences using `PlayerPrefs`. |
 | Pause menu | Resume, restart the match, adjust settings, return to the main menu or quit. |
-| Results | Read the winner's name and final score, play a rematch or choose **New Match** to return to player setup. |
+| Results | See the animated trophy, confetti and final score. `GameFlow` inserts the winning player's name into **CONGRATULATIONS, THE WINNER IS …!** Choose a rematch or **New Match** to return to player setup. |
+
+### Music Settings
+
+Open **Select Track** and choose **Right Now**, **Hello** (Anya May cover), **I Follow Rivers** (The Magician remix), **Hall of Fame** (instrumental) or **See You Again** (instrumental). Press **Play** to start the selection. **Now Playing** shows the active track. Use **Previous**, **Next**, **Pause**, **Resume** and **Stop** to control playback. Closing the panel leaves playback running.
+
+Both settings panels use one music source managed by `AudioManager`. Changing either music slider updates the other through `SettingsChanged`. The percentage slider maps to the same 0–1 value as the audio settings slider. Master volume, fades and temporary volume reductions apply to the selected song. Effects retain their own level.
+
+**Stop** disables music and **Play** enables it again. To restore the game's soundtrack, open the track list and choose **Original Music**. This clears the song override and resumes the music assigned to the current screen. Results always use their own music when enabled.
 
 ## 12. Project structure
 
@@ -191,7 +211,8 @@ PingPong3D/
 │   │   ├── PingPongBall.prefab
 │   │   ├── Player1_Paddle.prefab
 │   │   ├── Player2_Paddle.prefab
-│   │   └── … 15 C# scripts, audio clips and gameplay assets
+│   │   └── … 17 C# scripts, audio clips and gameplay assets
+│   ├── Resources/Music/  (five selectable MP3 files)
 │   ├── PingPong3D/
 │   ├── PingPongFuturiste/
 │   ├── PingPongGamingLounge/
@@ -243,6 +264,10 @@ Keep the assembled project and binaries private until all applicable distributio
 
 ## 14. Testing and validation
 
+**Final status.** The team completed manual playtesting and reported that all tested features worked as expected. The earlier automated checks and their limitations are documented separately below.
+
+### Earlier publication audit — complete private project
+
 The following results come from the publication audit of the **privately assembled project** using Unity 6000.6.6f1. The public checkout alone cannot reproduce these tests.
 
 | Completed check | Recorded result |
@@ -257,11 +282,39 @@ The following results come from the publication audit of the **privately assembl
 
 **Validation limits.** An Editor Play Mode attempt stalled after a Unity Search indexing exception. The automated gameplay checks ran in the instrumented Windows player. The private test harness is outside this repository. TextMesh Pro reported a missing ellipsis glyph, so long labels may truncate. A static scan also flagged references in the default volume profile, renderer debug settings and default TMP sprite setting for further review.
 
-**Remaining manual checks**
+### Later checks — temporary Unity 6000.6.5f1 copies
 
-- Play extended rallies against all three AI levels and complete a local two-player game.
-- Assess keyboard responsiveness, character movement, racket alignment and visual parity.
-- Listen for music transitions and effect balance, then relaunch to check saved audio settings.
+| Test and log | Recorded result |
+|---|---|
+| Standalone music panel · `PingMusicCheck6/play.log` | **PASS MUSIC PLAY MODE**. The test checked mouse and keyboard access, looping 2D playback, next and previous tracks, the saved selection, volume at 73% after closing, stop and game pause/resume. It also exercised the music pause and resume buttons. |
+| Celebration · `HanaaVictoryCheck01/victory.log` | **PASS VICTORY Player1** and **PASS VICTORY Player2**. Each case checked the winner and 250 particles. Repeated score notifications did not restart the animation. Hiding the panel cleared the particles and reopening it did not replay the burst. |
+| Full audio import · `HanaaFullAudio01/import.log` | **Blocked before testing**. Unity reported a read-only project folder or disk and exited with code 1. |
+
+The automated music check covered the earlier standalone player. The celebration test checked the winner and particle behavior, leaving the on-screen name and visual presentation for manual review. These temporary runs did not produce a new Windows build result.
+
+### Final manual validation by the team
+
+The team confirmed the following behavior during manual playtests of the integrated features.
+
+| Feature | What the team observed |
+|---|---|
+| Song selection | All five songs listed in [Music Settings](#music-settings) could be selected and played. |
+| Playback controls | **Play**, **Pause**, **Resume**, **Stop**, **Previous** and **Next** all worked as expected. |
+| Volume synchronization | Adjusting the music volume in either panel updated the other panel to the equivalent level. |
+| Unified playback | The game soundtrack and selected songs used the same playback controls. The team heard no overlapping tracks. |
+| Original soundtrack | Choosing **Original Music** restored the soundtrack for the current screen. |
+| Victory celebration | The gold trophy animated, confetti appeared and the results screen displayed the winning player’s name for the match. |
+| Match play | The team completed extended rallies against all three AI levels and a local two-player game. |
+| Controls and presentation | Keyboard input, character movement and racket alignment worked as expected. The team also checked visual consistency. |
+| Audio transitions and persistence | Music transitions and sound effect balance worked as expected. Saved audio settings were retained after relaunch. |
+
+### Resolved issues and remaining limitations
+
+**Resolved in playtesting.** The unified player eliminated overlapping music during the team’s tests. Both panels stayed synchronized, and switching back to the original soundtrack worked. The team also confirmed the winner’s name and celebration on screen.
+
+**Test environment.** The earlier Unity Search stall and read-only import error affected specific test runs. The team completed manual validation, but there is no recorded rerun confirming that those two environments were repaired. The Windows build result above applies only to the earlier private project.
+
+**Open technical findings.** The earlier TextMesh Pro ellipsis warning and static reference flags have no documented follow-up. Long labels may still truncate. Reproducing the full game still requires the separately authorized files listed in [section 13](#13-installation-and-execution).
 
 ## 15. Screenshots
 
@@ -272,6 +325,8 @@ No screenshots cleared for redistribution are included in this source edition. W
 Developed at **ENSAM Casablanca** as a Unity and C# academic project, PLAYROOM brings together object-oriented programming, real-time simulation, AI and interface design. For a code review, trace one point from `PingPongBall` through `Referee` and `RallyRules` to `MatchScore`. The split between rally and match logic makes it possible to examine a disputed bounce separately from the score and service rotation.
 
 ## 17. Credits and licensing
+
+**Five selectable recordings.** The MP3 files in [Resources/Music](Assets/Resources/Music/) are separate from the original game soundtrack. Their filenames identify Akon (*Right Now*), Anya May’s cover of Adele’s *Hello*, The Magician’s remix of Lykke Li’s *I Follow Rivers*, and instrumental versions of The Script’s *Hall of Fame* and Wiz Khalifa and Charlie Puth’s *See You Again*. Redistribution rights for these recordings have **not been established**. The *Chillhouse* license below applies only to that track. Verify permissions before sharing the MP3s or builds containing them.
 
 **Music — [Chillhouse by Frank Schroeter](https://commons.wikimedia.org/wiki/File:Chillhouse_by_Frank_Schroeter.ogg) (2023)**, originally from Filmmusic.io via Wikimedia Commons, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The game uses a stereo PCM loop adapted from approximately 15.072 to 135.072 seconds, with an 80 ms end blend. Retain the credit, source, license and modification notice with copies and builds. No endorsement is implied.
 
