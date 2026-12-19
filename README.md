@@ -1,21 +1,289 @@
-# PingPong3D | PLAYROOM
+# PingPong3D — PLAYROOM
 
-Unity 6000.6.6f1, Windows x64. This source edition requires separately authorized assets. Read THIRD_PARTY_NOTICES.md first.
+![Unity 6](https://img.shields.io/badge/Unity_6-6000.6.6f1-222831?logo=unity&logoColor=white)
+![C Sharp](https://img.shields.io/badge/Language-C%23-6846C7)
+![URP](https://img.shields.io/badge/Rendering-URP-007D91)
+![Windows x64](https://img.shields.io/badge/Build-Windows_x64-1263B5)
 
-## Assemble before opening Unity
+**ENSAM Casablanca · Unity and C# academic project**
 
-1. Obtain a lawfully held copy of the matching Unity assets from your own licensed project or an authorized provider. Review authorized-files.json for every relative path and SHA-256, including Unity metadata. For Mixamo, obtain rights via Adobe. Obtain matching table models, textures and imagery from their rights holders. Import TextMesh Pro Essentials from the matching Unity installation. Generic downloads alone may have different GUIDs or import settings. No public source for the exact full set is established.
-2. From this source folder run the following in PowerShell with Python 3.12. Replace both example directories. The first must contain Assets. Use a new private destination outside both inputs.
+[Controls](#6-gameplay-and-controls) · [Physics](#8-physics-system) · [Architecture](#10-software-architecture) · [Installation](#13-installation-and-execution) · [Validation](#14-testing-and-validation) · [Licensing](#17-credits-and-licensing)
 
-    python -B assemble.py "D:\LicensedProject" "D:\PrivatePlayroom"
+> [!IMPORTANT]
+> **This repository is a source edition.** A fresh clone requires 415 separately authorized files, including Unity metadata, to reproduce the complete playable game. Follow the [assembly instructions](#13-installation-and-execution) before opening Unity. The Windows build and gameplay results below refer to the privately assembled project.
 
-3. The installer checks every required file before copying and stops on a missing or different file. Hashes check identity only. Never use a public folder as destination. Keep the source checkout closed in Unity.
-4. Open the assembled destination in Unity Hub. Allow Package Manager to restore dependencies. Open Assets/PingPongScene.unity and press Play. For Windows builds select this scene alone and keep THIRD_PARTY_NOTICES.md beside the executable. Do not publish the assembled project or executable without separate licensing review.
+## 1. Project overview
 
-## Controls
+PingPong3D is an interactive 3D table tennis game developed with Unity 6 and C# at ENSAM Casablanca. Two players can share a keyboard, or one player can challenge a computer opponent. Each match takes place in PLAYROOM, a neon-lit gaming lounge.
 
-Choose computer or two-player mode, enter names and start the countdown. Blue uses W/S and red uses Up/Down. Space serves on your turn. Escape pauses. First to 11 with a two-point lead wins. The audio panel controls music and effects.
+A single return illustrates how the project works. The moving racket changes the ball's direction and spin, the referee checks where it lands, and the scoreboard updates when the rally ends. The computer uses the same flight model to estimate where the next shot will arrive.
 
-## Publication and history
+## 2. Project objectives
 
-This academic snapshot excludes restricted raw assets and Oculus/Wit.ai samples. A fresh clone requires the authorized files described above before it can run. Earlier commits still contain imported assets with unresolved redistribution rights and sample client tokens of unverified ownership and validity. Removing them from the current tree does not erase them from history. Do not reuse those tokens or redistribute historical assets without permission.
+| Objective | Implementation |
+|---|---|
+| Build a complete game loop | Connect mode selection, player setup, play, pause and results in a single Unity scene. |
+| Model realistic motion | Combine rigid-body contacts, gravity, bounce and spin with limits that keep rallies playable. |
+| Apply object-oriented design | Separate the rules of a rally and a match from Unity components, rendering and input. |
+| Design a fair computer opponent | Give the AI finite reaction time, imperfect prediction and a movement speed limit. |
+| Build interactive interfaces | Make the score, next server, match point and audio controls accessible during play. |
+
+## 3. Main features
+
+| Area | What players can do |
+|---|---|
+| Local competition | Play against a second person on the same keyboard or choose Easy, Medium or Hard AI. |
+| Player identity | Enter custom names that carry through to the scoreboard and results. |
+| Match flow | Start with a countdown, pause, resume, restart or play a rematch. |
+| Scoring | Follow live scores, service indicators and match point under the standard 11-point singles scoring system. |
+| Presentation | Watch animated characters and rackets in the PLAYROOM lounge, with a winner announcement and final score for victory or defeat. |
+| Sound | Hear a modern instrumental soundtrack, countdown cues and contact effects. Adjust music, effects and master volume independently. |
+
+## 4. 3D environment
+
+The table is the visual center of the room. Cyan edge lighting separates the dark playing surface from the floor, while blue and red rackets identify the two sides. The overhead lights, net and reflective materials give the ball a visible frame of reference as it crosses the table.
+
+A billiard table, arcade machines, television and seated spectators extend the scene beyond the playing area. Neon PLAYROOM lettering, dark wall panels and contrasting materials carry the lounge design through the background. The full composition depends on the separately installed models, characters and textures.
+
+## 5. Technologies used
+
+| Technology | Role |
+|---|---|
+| Unity 6 · `6000.6.6f1` | Scene composition, component lifecycle, physics simulation and Windows builds |
+| C# | Gameplay components, rules, events and prediction algorithms |
+| Universal Render Pipeline (URP) | Lighting, materials, renderer settings and volume effects |
+| Unity Input System | Keyboard movement and serve actions |
+| Rigidbody and colliders | Ball flight, table rebounds and racket contact |
+| TextMesh Pro | Name entry, player labels, scores and result text |
+| Animator | Character rig access for synchronized player and spectator motion |
+| AudioSource | Background music and event-driven effects |
+| Git and GitHub | Version history, source distribution and review |
+
+Package versions are recorded in [manifest.json](Packages/manifest.json) and [packages-lock.json](Packages/packages-lock.json).
+
+## 6. Gameplay and controls
+
+Select **Change mode** in the main menu. For solo play, select **Change difficulty**. Choose **Play**, enter the required names and press **START MATCH**. After the countdown, check the service indicator.
+
+| Action | Key | When to use it |
+|---|---|---|
+| Move Player 1 · Blue | <kbd>W</kbd> / <kbd>S</kbd> | Move along the blue end of the table. |
+| Move Player 2 · Red | <kbd>↑</kbd> / <kbd>↓</kbd> | Control the red racket in local two-player mode. |
+| Serve | <kbd>Space</kbd> | Start a human player's service. The computer serves automatically. |
+| Pause | <kbd>Esc</kbd> | Open the pause menu during play. |
+
+**Playing tip:** Move into the incoming ball's path early. Racket motion at contact affects the return, so a moving racket can produce a different shot from a stationary one.
+
+## 7. Game rules
+
+The game implements the official singles scoring convention for one game and uses a simplified, computer-controlled service action.
+
+- **Winning:** Reach at least 11 points with a lead of two. A score of 11–9 ends the game. At 11–10, play continues.
+- **Service rotation:** The server changes every two points until 10–10. From deuce onward, service changes after every point.
+- **Valid serve:** The ball must bounce on the server's half first and the receiver's half second. A net touch on an otherwise valid serve produces a let. The serve is replayed without a point.
+- **Valid return:** Allow the incoming ball to land on your side, then return it onto the opponent's half before a second bounce.
+- **Faults:** The referee checks wrong-side bounces, incomplete serves, obstruction, double bounces and missed returns. A floor contact, out-of-bounds ball or stopped ball ends the rally according to the last valid landing.
+
+Each rally has a number. The scoring logic rejects an already scored rally, preventing repeated collision reports from adding extra points.
+
+## 8. Physics system
+
+[PingPongBall.cs](Assets/PingPongGameplay/PingPongBall.cs) coordinates the ball's Rigidbody, table halves, net, floor and racket colliders. The ball uses **Continuous Dynamic** collision detection during rallies to reduce missed contacts at high speed. The controller temporarily switches to discrete detection while resetting the ball and restores the rally mode for play.
+
+Table contact redirects the ball upward. At the racket, the blade face, relative motion and brushing direction influence the outgoing velocity and angular velocity. Spin then changes the flight between impacts.
+
+### Magnus force
+
+The game uses a tuned cross-product model with a mass-dependent force cap.
+
+$$
+\mathbf{F}_{M} = \mathrm{ClampMagnitude}\left(k\,(\boldsymbol{\omega}\times\mathbf{v}),\;m\,a_{\max}\right)
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $k$ | Tuned Magnus coefficient, set to `0.0000035` |
+| $\boldsymbol{\omega}$ | Ball angular velocity in radians per second |
+| $\mathbf{v}$ | Ball linear velocity in world space |
+| $m$ | Rigidbody mass |
+| $a_{\max}$ | Maximum Magnus acceleration, set to `1.25` Unity units per second squared |
+
+The cross product gives a force perpendicular to the spin axis and direction of travel. Reversing the spin reverses the deflection. Zero spin produces zero Magnus force. The cap limits curvature on high-spin shots, and the AI uses the same force divided by mass to estimate acceleration.
+
+## 9. Artificial intelligence
+
+[AIPaddle.cs](Assets/PingPongGameplay/AIPaddle.cs) detects an incoming shot and predicts where the ball will cross the racket's contact plane. It advances a simulated trajectory using gravity, spin damping, Magnus acceleration and table bounce. After a reaction delay, it updates the prediction periodically and moves toward the estimated lane.
+
+| Difficulty | Speed limit (units/s) | Reaction delay | Base prediction error (units) |
+|---|---:|---:|---:|
+| Easy | 1.30 | 320 ms | 0.120 |
+| Medium | 1.90 | 170 ms | 0.043 |
+| Hard | 2.25 | 85 ms | 0.016 |
+
+The error value scales a random lateral offset that grows with incoming ball speed. Hard reacts sooner and aims more accurately, but still has to travel to the interception point. Between attacks, the computer can recover toward the center of the table.
+
+## 10. Software architecture
+
+The [gameplay directory](Assets/PingPongGameplay/) contains 15 C# scripts. The diagram follows the flow of a match. Arrows indicate calls, data requests or event notifications, as labeled.
+
+```mermaid
+flowchart TD
+    Flow[GameFlow] -->|configure mode and level| AI[AIPaddle]
+    Paddle[PlayerPaddle] -->|request computer movement| AI
+    AI -->|read flight and estimate acceleration| Ball[PingPongBall]
+    AI -->|queue computer serve| Serve[ServeController]
+    Serve -->|queue serve or reset| Ball
+    Ball -->|read racket motion| Paddle
+    Ball -->|report contacts| Ref[Referee]
+    Ref -->|evaluate rally| Rally[RallyRules]
+    Ref -->|PointAwarded| Score[MatchScore]
+    Score -->|apply point| Rules[MatchRules]
+    Score -->|next server or stop| Serve
+    Score -->|Changed| HUD[MatchScoreHud]
+    Score -->|Changed| Flow
+    HUD -->|look up names| Flow
+    Flow -->|screen music and countdown| Audio[AudioManager]
+    Flow -->|open settings| Settings[AudioSettingsHud]
+    Settings -->|adjust levels| Audio
+```
+
+| Script | Responsibility |
+|---|---|
+| `PlayerPaddle.cs` | Reads human or AI movement, constrains the racket to its lane and supplies contact motion. |
+| `PingPongBall.cs` | Launches and resets the ball, applies spin forces and reports physical contacts. |
+| `Referee.cs` | Maps scene colliders to table sides, checks end lines and forwards rally decisions. |
+| `RallyRules.cs` | Tracks the server, last hitter, landing sequence, lets and point reasons within one rally. |
+| `MatchRules.cs` | Calculates the score, service rotation, match point and winner. Rejects duplicate points. |
+| `MatchScore.cs` | Receives point events, updates match rules, schedules the next server and notifies listeners. |
+| `ServeController.cs` | Coordinates keyboard and computer serves, cancels queued input and relays match resets. |
+| `AIPaddle.cs` | Predicts incoming shots, selects serve targets and limits movement by difficulty. |
+| `GameFlow.cs` | Coordinates menus, names, countdown, play, pause and results. |
+| `MatchScoreHud.cs` | Displays names, scores, server, match point and the final winner. |
+| `AudioManager.cs` | Controls music and effects, applies volume levels and persists preferences. |
+| `AudioSettingsHud.cs` | Connects the settings panel to the audio manager. |
+| `PingPongCharacter.cs` | Coordinates the player rig, hand position and racket grip. |
+| `SofaSpectator.cs` | Animates seated spectators in the lounge. |
+| `InspectorReferences.cs` | Checks required Inspector references during component initialization. |
+
+## 11. User interface
+
+| Screen | Player interaction |
+|---|---|
+| Main menu | Choose mode and difficulty, read **How to Play**, open **Settings** or quit. |
+| Player setup | Enter one or two names of up to 20 characters. Blank or whitespace-only names disable the start action. The AI appears as **Computer**. |
+| Introduction | Follow the animated **3 → 2 → 1 → GO!** countdown and audio cues. |
+| Scoreboard | Track player names, scores, server and match point while the rally continues. |
+| Audio settings | Toggle music and adjust master, music and effects levels. The manager stores preferences using `PlayerPrefs`. |
+| Pause menu | Resume, restart the match, adjust settings, return to the main menu or quit. |
+| Results | Read the winner's name and final score, play a rematch or choose **New Match** to return to player setup. |
+
+## 12. Project structure
+
+Selected paths in the public checkout. Unity metadata and individual art files are abbreviated.
+
+```text
+PingPong3D/
+├── Assets/
+│   ├── PingPongScene.unity
+│   ├── InputSystem_Actions.inputactions
+│   ├── PingPongGameplay/
+│   │   ├── Music/
+│   │   ├── PingPongBall.prefab
+│   │   ├── Player1_Paddle.prefab
+│   │   ├── Player2_Paddle.prefab
+│   │   └── … 15 C# scripts, audio clips and gameplay assets
+│   ├── PingPong3D/
+│   ├── PingPongFuturiste/
+│   ├── PingPongGamingLounge/
+│   ├── PingPongPoolMaterials/
+│   ├── PingPongRoomLighting/
+│   ├── PingPongRoomMaterials/
+│   └── Settings/
+├── Packages/
+│   ├── manifest.json
+│   └── packages-lock.json
+├── ProjectSettings/
+│   ├── EditorBuildSettings.asset
+│   └── ProjectVersion.txt
+├── .gitignore
+├── assemble.py
+├── authorized-files.json
+├── README.md
+└── THIRD_PARTY_NOTICES.md
+```
+
+## 13. Installation and execution
+
+> [!WARNING]
+> Keep the public checkout closed in Unity. Assemble a **new private project** before importing it. A matching hash confirms file identity only. It does not establish permission to use or redistribute an asset.
+
+### Prerequisites
+
+- Unity Hub with **Unity 6000.6.6f1** and Windows build support for the tested target.
+- Git, PowerShell and **Python 3.12**.
+- An authorized project directory containing the exact files listed in [authorized-files.json](authorized-files.json), under their original `Assets` paths.
+
+### Assemble the project
+
+1. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Obtain the matching files from your own licensed project or an authorized provider. Obtain Mixamo rights through Adobe and permission for table models, textures and imagery from their rights holders. Use the matching Unity installation for TextMesh Pro Essentials. Preserve all required `.meta` files.
+2. Check the manifest before proceeding. Generic downloads can have different GUIDs, hashes or import settings. **No public source for the exact complete asset set has been established.**
+3. Clone the repository and run the assembler from the checkout. Replace the two example paths. The first directory must contain `Assets`. The destination must be new, private and outside both input directories.
+
+```powershell
+git clone https://github.com/benabdelmalekmanal/PingPong3D.git
+Set-Location PingPong3D
+python -B assemble.py "D:\LicensedProject" "D:\PrivatePlayroom"
+```
+
+4. [assemble.py](assemble.py) verifies each external file against its SHA-256 before copying. If it reports a missing or different file, locate the authorized matching version and retry. The script copies `Assets`, `Packages` and `ProjectSettings` into the destination and restores the external files there.
+5. In Unity Hub, open the **assembled destination**. Allow Package Manager to restore dependencies, open [Assets/PingPongScene.unity](Assets/PingPongScene.unity) and press **Play**.
+6. For a Windows x64 build, enable only `Assets/PingPongScene.unity` in the build profile. Keep the generated data folder and DLLs with the executable. Copy `THIRD_PARTY_NOTICES.md` from the checkout beside the executable.
+
+Keep the assembled project and binaries private until all applicable distribution rights have been cleared.
+
+## 14. Testing and validation
+
+The following results come from the publication audit of the **privately assembled project** using Unity 6000.6.6f1. The public checkout alone cannot reproduce these tests.
+
+| Completed check | Recorded result |
+|---|---|
+| Scene validation | 2,247 components inspected, 370 dependencies reported and **0 broken scene component references** |
+| Build configuration | `Assets/PingPongScene.unity` was the only enabled scene |
+| Clean Windows x64 build | **Succeeded with 0 errors and 1 warning** |
+| Windows startup | Executable launched and initialized physics and input |
+| Scoring regression | Duplicate scoring rejected. Deuce and the two-point winning margin passed. |
+| Player setup | Blank names rejected and custom names verified in both modes |
+| Gameplay regression | Both countdowns, music clip assignment, pause and resume passed in a separate instrumented Windows player with exit code **0** |
+
+**Validation limits.** An Editor Play Mode attempt stalled after a Unity Search indexing exception. The automated gameplay checks ran in the instrumented Windows player. The private test harness is outside this repository. TextMesh Pro reported a missing ellipsis glyph, so long labels may truncate. A static scan also flagged references in the default volume profile, renderer debug settings and default TMP sprite setting for further review.
+
+**Remaining manual checks**
+
+- Play extended rallies against all three AI levels and complete a local two-player game.
+- Assess keyboard responsiveness, character movement, racket alignment and visual parity.
+- Listen for music transitions and effect balance, then relaunch to check saved audio settings.
+
+## 15. Screenshots
+
+No screenshots cleared for redistribution are included in this source edition. With authorized assets installed, open the main scene and use **Game** view to inspect the lounge, player setup, live scoreboard and results screen.
+
+## 16. Academic context
+
+Developed at **ENSAM Casablanca** as a Unity and C# academic project, PLAYROOM brings together object-oriented programming, real-time simulation, AI and interface design. For a code review, trace one point from `PingPongBall` through `Referee` and `RallyRules` to `MatchScore`. The split between rally and match logic makes it possible to examine a disputed bounce separately from the score and service rotation.
+
+## 17. Credits and licensing
+
+**Music — [Chillhouse by Frank Schroeter](https://commons.wikimedia.org/wiki/File:Chillhouse_by_Frank_Schroeter.ogg) (2023)**, originally from Filmmusic.io via Wikimedia Commons, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The game uses a stereo PCM loop adapted from approximately 15.072 to 135.072 seconds, with an 80 ms end blend. Retain the credit, source, license and modification notice with copies and builds. No endorsement is implied.
+
+Project documentation identifies the other ten music and countdown clips and seven effects and lounge clips as original synthesized audio. See [third-party notices](THIRD_PARTY_NOTICES.md) for Unity packages, TextMesh Pro, the Liberation Sans OFL notice, Mixamo characters and external model and texture requirements. This repository grants no rights to separately supplied assets.
+
+> [!CAUTION]
+> **Historical exposure.** This academic snapshot excludes restricted raw assets and Oculus/Wit.ai samples. Earlier commits still contain imported assets with unresolved redistribution rights and sample client tokens of unverified ownership and validity. Removing them from the current tree does not erase them from history. Do not reuse those tokens or redistribute historical assets without permission.
+
+## 18. Conclusion
+
+PLAYROOM connects physical ball motion to a rule-driven match, a predictive opponent and a live interface. Its key design choice is to share the flight model between the ball and the AI while keeping rally decisions separate from match scoring.
+
+Future work could add a fully redistributable environment for fresh clones, automated tests for longer rallies, controller support and a replay view that illustrates how spin changes a shot.
+
+[Back to top](#pingpong3d--playroom)
