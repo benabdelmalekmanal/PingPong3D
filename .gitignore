@@ -2,10 +2,426 @@
 !/Assets/
 !/Packages/
 !/ProjectSettings/
+!/*.md
 !/.gitignore
-!/.gitattributes
-!/README.md
-*.tmp
-*.log
-.env
-.env.local
+!/authorized-files.json
+!/assemble.py
+/Assets/Oculus*
+.env*
+*.keystore
+*.pfx
+/Assets/Characters.meta
+/Assets/TextMesh Pro.meta
+/Assets/Characters/Ch21_nonPBR.fbx
+/Assets/Characters/Ch21_nonPBR.fbx.meta
+/Assets/Characters/Ch21_nonPBRTextures.meta
+/Assets/Characters/Ch28_nonPBR.fbx
+/Assets/Characters/Ch28_nonPBR.fbx.meta
+/Assets/Characters/Ch28_nonPBRTextures.meta
+/Assets/Characters/Ch42_nonPBR.fbx
+/Assets/Characters/Ch42_nonPBR.fbx.meta
+/Assets/Characters/Ch42_nonPBRTextures.meta
+/Assets/Characters/Materials.meta
+/Assets/Characters/Remy.fbx
+/Assets/Characters/Remy.fbx.meta
+/Assets/Characters/RemyTextures.meta
+/Assets/PingPongGameplay/Bois de poignee grain.png
+/Assets/PingPongGameplay/Bois de poignee grain.png.meta
+/Assets/PingPongGamingLounge/Ecran course.png
+/Assets/PingPongGamingLounge/Ecran course.png.meta
+/Assets/PingPongGamingLounge/Ecran football.png
+/Assets/PingPongGamingLounge/Ecran football.png.meta
+/Assets/PingPongGamingLounge/Ville nocturne.png
+/Assets/PingPongGamingLounge/Ville nocturne.png.meta
+/Assets/PingPongPoolMaterials/Bois noir couleur.png
+/Assets/PingPongPoolMaterials/Bois noir couleur.png.meta
+/Assets/PingPongPoolMaterials/Bois noir relief.jpeg
+/Assets/PingPongPoolMaterials/Bois noir relief.jpeg.meta
+/Assets/PingPongPoolMaterials/Drap rouge couleur.png
+/Assets/PingPongPoolMaterials/Drap rouge couleur.png.meta
+/Assets/PingPongPoolMaterials/Drap rouge relief.jpeg
+/Assets/PingPongPoolMaterials/Drap rouge relief.jpeg.meta
+/Assets/TextMesh Pro/Fonts.meta
+/Assets/TextMesh Pro/Resources.meta
+/Assets/TextMesh Pro/Shaders.meta
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Diffuse.png
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Diffuse.png.meta
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Glossiness.png
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Glossiness.png.meta
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Normal.png
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Normal.png.meta
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Specular.png
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1001_Specular.png.meta
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1002_Diffuse.png
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1002_Diffuse.png.meta
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1002_Normal.png
+/Assets/Characters/Ch21_nonPBRTextures/Ch21_1002_Normal.png.meta
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Diffuse.png
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Diffuse.png.meta
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Glossiness.png
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Glossiness.png.meta
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Normal.png
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Normal.png.meta
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Specular.png
+/Assets/Characters/Ch28_nonPBRTextures/Ch28_1001_Specular.png.meta
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Diffuse.png
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Diffuse.png.meta
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Glossiness.png
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Glossiness.png.meta
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Normal.png
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Normal.png.meta
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Specular.png
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1001_Specular.png.meta
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1002_Diffuse.png
+/Assets/Characters/Ch42_nonPBRTextures/Ch42_1002_Diffuse.png.meta
+/Assets/Characters/Materials/Ch21_SpectatorBody.mat
+/Assets/Characters/Materials/Ch21_SpectatorBody.mat.meta
+/Assets/Characters/Materials/Ch21_SpectatorHair.mat
+/Assets/Characters/Materials/Ch21_SpectatorHair.mat.meta
+/Assets/Characters/Materials/Ch28_SpectatorBody.mat
+/Assets/Characters/Materials/Ch28_SpectatorBody.mat.meta
+/Assets/Characters/Materials/Ch28_SpectatorHair.mat
+/Assets/Characters/Materials/Ch28_SpectatorHair.mat.meta
+/Assets/Characters/Materials/Ch42_Body.mat
+/Assets/Characters/Materials/Ch42_Body.mat.meta
+/Assets/Characters/Materials/Ch42_Hair.mat
+/Assets/Characters/Materials/Ch42_Hair.mat.meta
+/Assets/Characters/Materials/Ch42_Red_Shorts.mat
+/Assets/Characters/Materials/Ch42_Red_Shorts.mat.meta
+/Assets/Characters/Materials/Ch42_SpecGloss.png
+/Assets/Characters/Materials/Ch42_SpecGloss.png.meta
+/Assets/Characters/Materials/Racket_Blue_Rear.mat
+/Assets/Characters/Materials/Racket_Blue_Rear.mat.meta
+/Assets/Characters/Materials/Racket_Red_Rear.mat
+/Assets/Characters/Materials/Racket_Red_Rear.mat.meta
+/Assets/Characters/Materials/Remy_Blue_Shirt.mat
+/Assets/Characters/Materials/Remy_Blue_Shirt.mat.meta
+/Assets/Characters/Materials/Remy_Body.mat
+/Assets/Characters/Materials/Remy_Body.mat.meta
+/Assets/Characters/Materials/Remy_Body_SpecGloss.png
+/Assets/Characters/Materials/Remy_Body_SpecGloss.png.meta
+/Assets/Characters/Materials/Remy_Bottom.mat
+/Assets/Characters/Materials/Remy_Bottom.mat.meta
+/Assets/Characters/Materials/Remy_Bottom_SpecGloss.png
+/Assets/Characters/Materials/Remy_Bottom_SpecGloss.png.meta
+/Assets/Characters/Materials/Remy_Eyelashes.mat
+/Assets/Characters/Materials/Remy_Eyelashes.mat.meta
+/Assets/Characters/Materials/Remy_Eyelashes_BaseMap.png
+/Assets/Characters/Materials/Remy_Eyelashes_BaseMap.png.meta
+/Assets/Characters/Materials/Remy_Hair.mat
+/Assets/Characters/Materials/Remy_Hair.mat.meta
+/Assets/Characters/Materials/Remy_Hair_BaseMap.png
+/Assets/Characters/Materials/Remy_Hair_BaseMap.png.meta
+/Assets/Characters/Materials/Remy_Hair_SpecGloss.png
+/Assets/Characters/Materials/Remy_Hair_SpecGloss.png.meta
+/Assets/Characters/Materials/Remy_Shoes.mat
+/Assets/Characters/Materials/Remy_Shoes.mat.meta
+/Assets/Characters/Materials/Remy_Shoes_SpecGloss.png
+/Assets/Characters/Materials/Remy_Shoes_SpecGloss.png.meta
+/Assets/Characters/Materials/Remy_Top.mat
+/Assets/Characters/Materials/Remy_Top.mat.meta
+/Assets/Characters/Materials/Remy_Top_SpecGloss.png
+/Assets/Characters/Materials/Remy_Top_SpecGloss.png.meta
+/Assets/Characters/RemyTextures/Remy_Body_Diffuse.png
+/Assets/Characters/RemyTextures/Remy_Body_Diffuse.png.meta
+/Assets/Characters/RemyTextures/Remy_Body_Gloss.png
+/Assets/Characters/RemyTextures/Remy_Body_Gloss.png.meta
+/Assets/Characters/RemyTextures/Remy_Body_Normal.png
+/Assets/Characters/RemyTextures/Remy_Body_Normal.png.meta
+/Assets/Characters/RemyTextures/Remy_Body_Opacity.png
+/Assets/Characters/RemyTextures/Remy_Body_Opacity.png.meta
+/Assets/Characters/RemyTextures/Remy_Body_Specular.png
+/Assets/Characters/RemyTextures/Remy_Body_Specular.png.meta
+/Assets/Characters/RemyTextures/Remy_Bottom_Diffuse.png
+/Assets/Characters/RemyTextures/Remy_Bottom_Diffuse.png.meta
+/Assets/Characters/RemyTextures/Remy_Bottom_Gloss.png
+/Assets/Characters/RemyTextures/Remy_Bottom_Gloss.png.meta
+/Assets/Characters/RemyTextures/Remy_Bottom_Normal.png
+/Assets/Characters/RemyTextures/Remy_Bottom_Normal.png.meta
+/Assets/Characters/RemyTextures/Remy_Bottom_Specular.png
+/Assets/Characters/RemyTextures/Remy_Bottom_Specular.png.meta
+/Assets/Characters/RemyTextures/Remy_Hair_Diffuse.png
+/Assets/Characters/RemyTextures/Remy_Hair_Diffuse.png.meta
+/Assets/Characters/RemyTextures/Remy_Hair_Gloss.png
+/Assets/Characters/RemyTextures/Remy_Hair_Gloss.png.meta
+/Assets/Characters/RemyTextures/Remy_Hair_Normal.png
+/Assets/Characters/RemyTextures/Remy_Hair_Normal.png.meta
+/Assets/Characters/RemyTextures/Remy_Hair_Opacity.png
+/Assets/Characters/RemyTextures/Remy_Hair_Opacity.png.meta
+/Assets/Characters/RemyTextures/Remy_Hair_Specular.png
+/Assets/Characters/RemyTextures/Remy_Hair_Specular.png.meta
+/Assets/Characters/RemyTextures/Remy_Shoes_Diffuse.png
+/Assets/Characters/RemyTextures/Remy_Shoes_Diffuse.png.meta
+/Assets/Characters/RemyTextures/Remy_Shoes_Gloss.png
+/Assets/Characters/RemyTextures/Remy_Shoes_Gloss.png.meta
+/Assets/Characters/RemyTextures/Remy_Shoes_Normal.png
+/Assets/Characters/RemyTextures/Remy_Shoes_Normal.png.meta
+/Assets/Characters/RemyTextures/Remy_Shoes_Specular.png
+/Assets/Characters/RemyTextures/Remy_Shoes_Specular.png.meta
+/Assets/Characters/RemyTextures/Remy_Top_Diffuse.png
+/Assets/Characters/RemyTextures/Remy_Top_Diffuse.png.meta
+/Assets/Characters/RemyTextures/Remy_Top_Gloss.png
+/Assets/Characters/RemyTextures/Remy_Top_Gloss.png.meta
+/Assets/Characters/RemyTextures/Remy_Top_Normal.png
+/Assets/Characters/RemyTextures/Remy_Top_Normal.png.meta
+/Assets/Characters/RemyTextures/Remy_Top_Specular.png
+/Assets/Characters/RemyTextures/Remy_Top_Specular.png.meta
+/Assets/PingPong3D/Models/source 1.meta
+/Assets/PingPong3D/Models/source.meta
+/Assets/PingPong3D/Models/textures 1.meta
+/Assets/PingPong3D/Models/textures.meta
+/Assets/PingPong3D/Models/source/ping pong.fbx
+/Assets/PingPong3D/Models/source/ping pong.fbx.meta
+/Assets/PingPong3D/Models/source 1/Pool Table.meta
+/Assets/PingPong3D/Models/textures/ping_pong_color.jpg
+/Assets/PingPong3D/Models/textures/ping_pong_color.jpg.meta
+/Assets/PingPong3D/Models/textures/ping_pong_metalic.jpg
+/Assets/PingPong3D/Models/textures/ping_pong_metalic.jpg.meta
+/Assets/PingPong3D/Models/textures/ping_pong_normal-map.png
+/Assets/PingPong3D/Models/textures/ping_pong_normal-map.png.meta
+/Assets/PingPong3D/Models/textures/ping_pong_roughness.jpg
+/Assets/PingPong3D/Models/textures/ping_pong_roughness.jpg.meta
+/Assets/PingPong3D/Models/textures/pong_red_ALFA_color+ALFA.png
+/Assets/PingPong3D/Models/textures/pong_red_ALFA_color+ALFA.png.meta
+/Assets/PingPong3D/Models/textures 1/Ball 15.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball 15.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball 15.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball 15.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball1.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball1.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball1.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball1.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball10.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball10.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball10.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball10.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball11.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball11.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball11.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball11.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball12.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball12.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball12.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball12.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball13.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball13.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball13.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball13.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball14.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball14.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball14.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball14.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball2.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball2.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball2.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball2.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball3.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball3.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball3.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball3.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball4.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball4.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball5.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball5.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball5.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball5.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball6.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball6.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball6.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball6.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball7.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball7.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball7.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball7.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball8.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball8.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball9.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball9.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Ball9.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Ball9.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/BallCue.jpeg
+/Assets/PingPong3D/Models/textures 1/BallCue.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Pad.jpeg
+/Assets/PingPong3D/Models/textures 1/Pad.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Pad.jpg_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Pad.jpg_specular.jpeg.meta
+/Assets/PingPong3D/Models/textures 1/Wood.png
+/Assets/PingPong3D/Models/textures 1/Wood.png.meta
+/Assets/PingPong3D/Models/textures 1/Wood.png_specular.jpeg
+/Assets/PingPong3D/Models/textures 1/Wood.png_specular.jpeg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball 15.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball 15.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball 15.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball 15.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball1.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball1.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball1.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball1.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball10.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball10.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball10.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball10.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball11.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball11.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball11.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball11.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball12.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball12.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball12.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball12.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball13.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball13.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball13.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball13.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball14.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball14.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball14.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball14.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball2.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball2.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball2.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball2.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball3.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball3.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball3.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball3.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball4.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball4.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball4.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball4.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball5.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball5.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball5.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball5.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball6.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball6.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball6.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball6.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball7.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball7.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball7.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball7.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball8.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball8.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball8.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball8.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball9.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball9.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball9.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Ball9.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/BallCue.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/BallCue.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Pad.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Pad.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Pad.jpg_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Pad.jpg_specular.jpg.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Pool Table.FBX
+/Assets/PingPong3D/Models/source 1/Pool Table/Pool Table.FBX.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Wood.png
+/Assets/PingPong3D/Models/source 1/Pool Table/Wood.png.meta
+/Assets/PingPong3D/Models/source 1/Pool Table/Wood.png_specular.jpg
+/Assets/PingPong3D/Models/source 1/Pool Table/Wood.png_specular.jpg.meta
+/Assets/PingPongRoomMaterials/Textures/Anthracite Base.png
+/Assets/PingPongRoomMaterials/Textures/Anthracite Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Anthracite Normal.png
+/Assets/PingPongRoomMaterials/Textures/Anthracite Normal.png.meta
+/Assets/PingPongRoomMaterials/Textures/Metal noir Base.png
+/Assets/PingPongRoomMaterials/Textures/Metal noir Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Metal noir Normal.png
+/Assets/PingPongRoomMaterials/Textures/Metal noir Normal.png.meta
+/Assets/PingPongRoomMaterials/Textures/Panneaux graphite Base.png
+/Assets/PingPongRoomMaterials/Textures/Panneaux graphite Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Panneaux graphite Normal.png
+/Assets/PingPongRoomMaterials/Textures/Panneaux graphite Normal.png.meta
+/Assets/PingPongRoomMaterials/Textures/Plafond noir Base.png
+/Assets/PingPongRoomMaterials/Textures/Plafond noir Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Plafond noir Normal.png
+/Assets/PingPongRoomMaterials/Textures/Plafond noir Normal.png.meta
+/Assets/PingPongRoomMaterials/Textures/Porte gris fonce Base.png
+/Assets/PingPongRoomMaterials/Textures/Porte gris fonce Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Porte gris fonce Normal.png
+/Assets/PingPongRoomMaterials/Textures/Porte gris fonce Normal.png.meta
+/Assets/PingPongRoomMaterials/Textures/Sol beton Base.png
+/Assets/PingPongRoomMaterials/Textures/Sol beton Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Sol beton Normal.png
+/Assets/PingPongRoomMaterials/Textures/Sol beton Normal.png.meta
+/Assets/PingPongRoomMaterials/Textures/Tapis graphite Base.png
+/Assets/PingPongRoomMaterials/Textures/Tapis graphite Base.png.meta
+/Assets/PingPongRoomMaterials/Textures/Tapis graphite Normal.png
+/Assets/PingPongRoomMaterials/Textures/Tapis graphite Normal.png.meta
+/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt
+/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta
+/Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta
+/Assets/TextMesh Pro/Resources/Fonts & Materials.meta
+/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt
+/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta
+/Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt
+/Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta
+/Assets/TextMesh Pro/Resources/Style Sheets.meta
+/Assets/TextMesh Pro/Resources/TMP Settings.asset
+/Assets/TextMesh Pro/Resources/TMP Settings.asset.meta
+/Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl
+/Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta
+/Assets/TextMesh Pro/Shaders/TMPro.cginc
+/Assets/TextMesh Pro/Shaders/TMPro.cginc.meta
+/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc
+/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta
+/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc
+/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta
+/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc
+/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta
+/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader
+/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader
+/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader
+/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph
+/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph
+/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph
+/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph
+/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph.meta
+/Assets/TextMesh Pro/Shaders/TMP_SDF.shader
+/Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta
+/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader
+/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta
+/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset
+/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta
