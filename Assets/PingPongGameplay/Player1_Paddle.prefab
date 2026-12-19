@@ -145,7 +145,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.016
   m_Height: 0.128
@@ -280,7 +280,7 @@ GameObject:
   - component: {fileID: 3906642267325250864}
   - component: {fileID: 3656989960460078207}
   - component: {fileID: 6570580488992442700}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Palette bois
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,7 +380,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 83b9b3ad5776d0943a6f6a0b8c4cb58d, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 78092d4d8bf344d4aaec56967b763852, type: 2}
 --- !u!1 &6707319647317935879
 GameObject:
   m_ObjectHideFlags: 0
