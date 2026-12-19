@@ -28,6 +28,7 @@ public sealed class GameFlow : MonoBehaviour
     private RectTransform overlay, card;
     private CanvasGroup fade;
     private TMP_Text title, caption, countdown;
+    private TMP_Text victoryMessage;
     private const int NameLimit = 20;
     private TMP_InputField firstNameInput, secondNameInput;
     private Button startButton;
@@ -99,7 +100,13 @@ public sealed class GameFlow : MonoBehaviour
         if (State == ScreenState.Menu && title)
             title.rectTransform.localScale = Vector3.one * (1f + Mathf.Sin(elapsed * 2.3f) * 0.025f);
         if (State == ScreenState.Results && victoryPanel)
+        {
             victoryPanel.localScale = Vector3.one * Mathf.Lerp(0.94f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed * 5f)));
+            // Keep the message just below the scoreboard as the panel scales in.
+            float bottom = scoreboard.rect.yMin + scoreboard.anchoredPosition.y;
+            float y = ((RectTransform)scoreboard.parent).rect.height * .5f + bottom - 19f;
+            victoryMessage.rectTransform.anchoredPosition = Vector2.up * (y / victoryPanel.localScale.y);
+        }
     }
 
     public void ShowMainMenu()
@@ -269,8 +276,11 @@ public sealed class GameFlow : MonoBehaviour
 
     private void OnMatchChanged()
     {
-        if (match.Winner.HasValue && State == ScreenState.Playing)
+        if (match.Winner is RallyRules.Player winner && State == ScreenState.Playing)
+        {
+            victoryMessage.text = $"CONGRATULATIONS, THE WINNER IS {PlayerName(winner)}!";
             SetScreen(ScreenState.Results, true);
+        }
     }
 
     private void SetScreen(ScreenState state, bool showScore)
@@ -312,6 +322,11 @@ public sealed class GameFlow : MonoBehaviour
     private void AddResultsActions()
     {
         victoryPanel.sizeDelta = new Vector2(460, 290);
+        Rect("Victory celebration", victoryPanel, Vector2.one / 2f, Vector2.zero, new Vector2(1920, 1080))
+            .gameObject.AddComponent<VictoryCelebration>().Bind(match);
+        victoryMessage = Label(victoryPanel, "", 24, 0, TextColor);
+        victoryMessage.rectTransform.sizeDelta = new Vector2(940, 32);
+        victoryMessage.textWrappingMode = TextWrappingModes.NoWrap;
         Label(playAgain.transform, "REMATCH", 20, 0, TextColor);
         playAgain.onClick.AddListener(audioManager.PlayMenuClick);
         var oldLabel = playAgain.transform.Find("Restart label");
