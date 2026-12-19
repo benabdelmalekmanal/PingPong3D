@@ -84,7 +84,11 @@ public sealed class GameFlow : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+        var keyboard = Keyboard.current;
+        if (keyboard?.mKey.wasPressedThisFrame == true &&
+            State is ScreenState.Menu or ScreenState.Playing or ScreenState.Paused)
+            audioSettings.ToggleMusic();
+        if (keyboard?.escapeKey.wasPressedThisFrame == true && !audioSettings.HandleBack())
         {
             if (State == ScreenState.Playing)
                 Pause();
@@ -295,7 +299,7 @@ public sealed class GameFlow : MonoBehaviour
         scoreboard.gameObject.SetActive(showScore);
         modeBadge.gameObject.SetActive(showScore);
         overlay.gameObject.SetActive(!play && state != ScreenState.Results);
-        audioSettings.CloseSettings();
+        audioSettings.OnScreenChanged(state);
     }
 
     private void CancelIntroduction()
